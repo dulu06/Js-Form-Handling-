@@ -1,0 +1,110 @@
+/* Using CSS variables for an easy-to-change color theme */
+:root {
+  --primary-color: #6a5af9;
+  --success-color: #4CAF50;
+  --error-color: #e74c3c;
+  --background-light: #f4f4f9;
+  --text-color: #333;
+  --border-color: #ddd;
+  --input-bg: #fafafa;
+}
+
+body {
+  /* Using the Poppins font imported from Google */
+  font-family: 'Poppins', sans-serif; 
+  background-color: var(--background-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+}
+
+.container {
+  background-color: #fff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  /* Softer, more modern box shadow */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 450px;
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 400;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: var(--text-color);
+  /* Smooth transition for focus effect */
+  transition: all 0.3s ease; 
+}
+
+/* Modern focus style: a soft glow instead of a harsh outline */
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.2);
+}
+
+.input-group .error-message {
+  color: var(--error-color);
+  font-size: 0.85rem;
+  margin-top: 5px;
+  min-height: 1em;
+}
+
+.input-group input.error,
+.input-group textarea.error {
+  border-color: var(--error-color);
+}
+
+.input-group input.error:focus,
+.input-group textarea.error:focus {
+   box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  /* Smooth transition for hover effect */
+  transition: all 0.3s ease;
+}
+
+/* Interactive hover effect for the button */
+button[type="submit"]:hover {
+  background-color: #5a4af1;
+  transform: translateY(-2px); /* Lifts the button slightly */
+  box-shadow: 0 5px 15px rgba(106, 90, 249, 0.3);
+}
